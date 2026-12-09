@@ -22,7 +22,9 @@ to be
 
 ```bash
 make bootstrap        # Install Python deps (pip + requirements.txt)
-make test             # Run pytest integration tests (creates real AWS infra)
+make test             # What CI runs: terraform init -backend=false + validate (no AWS)
+make test-clean       # Run pytest integration tests (creates real AWS infra, destroys it)
+make test-keep        # Run pytest integration tests and keep the infra
 make format           # terraform fmt -recursive
 make fmt              # Alias for format
 make lint             # black --check tests && terraform fmt -check
@@ -74,6 +76,8 @@ The `hooks/pre-commit` script (managed by github-control) checks:
 
 ### CI/CD
 
+- **terraform-CI.yml**: calls infrahouse/workflows' module CI with no inputs: `make bootstrap`,
+  `make lint`, then `make test` (the validate stub), as `cost-alert-tester`
 - **terraform-CD.yml**: On tag push, publishes module to
   `registry.infrahouse.com` via `ih-registry upload`
 - **terraform-review.yml**: PR review workflow
