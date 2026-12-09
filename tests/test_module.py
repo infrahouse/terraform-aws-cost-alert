@@ -69,4 +69,6 @@ def test_module(
         assert "sns_topic_arn" in tf_output
         assert "cloudwatch_alarm_arn" in tf_output
         assert tf_output["sns_topic_arn"]["value"].startswith("arn:aws:sns:")
-        assert tf_output["cloudwatch_alarm_arn"]["value"].startswith("arn:aws:cloudwatch:")
+        assert tf_output["cloudwatch_alarm_arn"]["value"].startswith(
+            "arn:aws:cloudwatch:"
+        )
